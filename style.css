@@ -364,10 +364,13 @@ p {
 }
 .listing-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 23px;
+  gap: 26px clamp(16px, 1.8vw, 23px);
   display: grid;
 }
 .listing-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
   background: #fff;
   border: 1px solid #e8eeeb;
   border-radius: 12px;
@@ -379,10 +382,7 @@ p {
   box-shadow: 0 14px 34px #23423b16;
 }
 .card-image {
-  background-color: #dce6e1;
-  background-position: 50%;
-  background-size: cover;
-  height: 215px;
+  height: clamp(165px, 15vw, 200px);
   position: relative;
 }
 .deal-badge {
@@ -397,6 +397,7 @@ p {
   left: 16px;
 }
 .save-button {
+  z-index: 1;
   color: #60736f;
   background: #fff;
   border: 0;
@@ -413,8 +414,10 @@ p {
   color: #d45c65;
 }
 .card-body {
-  padding: 20px;
-  display: block;
+  padding: clamp(14px, 1.6vw, 20px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 .card-location {
   color: #91a09d;
@@ -424,14 +427,18 @@ p {
   display: flex;
 }
 .card-body h3 {
-  margin: 10px 0;
-  font-size: 18px;
+  margin: 8px 0 14px;
+  flex: 1;
+  font-size: clamp(17px, 1.55vw, 19px);
+  letter-spacing: -0.6px;
+  line-height: 1.45;
+  word-break: keep-all;
 }
 .card-price {
   letter-spacing: -1px;
   color: #0a5651;
   white-space: nowrap;
-  font-size: 21px;
+  font-size: clamp(17px, 1.6vw, 20px);
   font-weight: 800;
 }
 .card-price small {
@@ -693,10 +700,12 @@ p {
 .price-panel a svg:last-child {
   margin-left: auto;
 }
-@media (max-width: 900px) {
+@media (max-width: 959px) {
   .listing-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+@media (max-width: 900px) {
   .search-form {
     grid-template-columns: 1fr 180px 130px;
   }
@@ -836,26 +845,6 @@ p {
 [hidden] {
   display: none !important;
 }
-.listing-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-.listing-card {
-  display: grid;
-  grid-template-columns: 38% 1fr;
-  position: relative;
-}
-.card-image {
-  height: auto;
-  min-height: 255px;
-  background: #e5f1ec url(./storefront.svg) center / contain no-repeat;
-}
-.save-button {
-  z-index: 1;
-}
-.card-body {
-  padding: clamp(20px, 3vw, 36px);
-  min-width: 0;
-}
 .card-body::after {
   content: "";
   position: absolute;
@@ -868,10 +857,6 @@ p {
   font-size: 14px;
   color: #526b66;
 }
-.card-body h3 {
-  font-size: clamp(20px, 2vw, 26px);
-  word-break: keep-all;
-}
 .card-price,
 .card-meta {
   display: flex;
@@ -881,8 +866,13 @@ p {
 }
 .card-meta {
   align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  letter-spacing: -0.55px;
 }
 .card-price small {
+  flex-basis: 100%;
+  color: #526b66;
   font-weight: 500;
 }
 .card-footer span,
@@ -932,8 +922,7 @@ p {
   color: #526b66;
 }
 @media (max-width: 850px) {
-  .detail-content,
-  .listing-card {
+  .detail-content {
     grid-template-columns: minmax(0, 1fr);
   }
   .price-panel {
@@ -950,12 +939,6 @@ p {
   .property-info div {
     font-size: 15px;
     grid-template-columns: 34% 1fr;
-  }
-  .card-image {
-    min-height: 210px;
-  }
-  .card-price {
-    font-size: 18px;
   }
   .hero-copy p {
     word-break: keep-all;
@@ -999,9 +982,6 @@ p {
 }
 .detail-title {
   gap: 16px;
-}
-.card-image {
-  background: none;
 }
 .card-image::before {
   content: "";
