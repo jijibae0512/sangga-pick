@@ -63,9 +63,37 @@
     login.hidden = !!user;
     register.textContent = user ? "회원정보" : "회원가입";
   }
+  const notice = form.querySelector("#account-notice");
+  const defaultNotice = notice.textContent;
+  let unavailable = false;
+
+  async function checkPhoneProvider(current) {
+    let reason = "";
+    try {
+      const response = await fetch(url + "/auth/v1/settings", {
+        headers: { apikey: publishableKey },
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) throw new Error();
+      const settings = await response.json();
+      if (settings.external?.phone !== true) {
+        reason = "현재 휴대폰 가입과 로그인을 이용할 수 없습니다.";
+      } else if (mode === "signup" && settings.disable_signup) {
+        reason = "현재 신규 회원가입이 중지되어 있습니다.";
+      }
+    } catch {
+      reason = "회원 서비스에 연결할 수 없습니다. 잠시 후 다시 열어 주세요.";
+    }
+    if (version !== current) return;
+    unavailable = Boolean(reason);
+    notice.textContent = reason;
+    notice.hidden = !reason;
+    lock(false);
+  }
   function lock(active) {
     busy = active;
-    submit.disabled = active || !client;
+    submit.disabled = active || !client || unavailable;
     swap.disabled = active;
     for (const input of [name, phone, password, otp]) {
       input.disabled = active || input.closest("label").hidden;
@@ -85,7 +113,12 @@
     const [heading, intro, action, prompt, other] = views[mode];
     form.querySelector("h2").textContent = heading;
     form.querySelector("#account-intro").textContent = intro;
-    form.querySelector("#account-notice").hidden = !!client;
+    unavailable = !!client && (mode === "signup" || mode === "login");
+    notice.hidden = !!client && !unavailable;
+    notice.textContent = unavailable
+      ? "회원 서비스 연결을 확인하고 있습니다."
+      : defaultNotice;
+    if (unavailable) checkPhoneProvider(version);
     submit.textContent = action;
     form.querySelector(".account-switch span").textContent = prompt;
     swap.textContent = other;
@@ -112,6 +145,7 @@
   }
   const problems = {
     invalid_credentials: "연락처 또는 비밀번호가 올바르지 않습니다.",
+    phone_provider_disabled: "현재 휴대폰 가입과 로그인을 이용할 수 없습니다.",
     phone_not_confirmed: "연락처 인증을 먼저 완료하세요.",
     phone_exists: "이미 사용 중인 연락처입니다. 로그인해 주세요.",
     user_already_exists: "이미 가입된 연락처입니다. 로그인해 주세요.",
@@ -158,7 +192,7 @@
   }
   form.onsubmit = async (event) => {
     event.preventDefault();
-    if (busy || !client) return;
+    if (busy || !client || unavailable) return;
     const fullName = name.value.trim();
     if (!name.disabled && !fullName) {
       message("이름을 입력해 주세요.", true);
