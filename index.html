@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>상가픽 | 부산 상가 임대</title>
+    <link rel="stylesheet" href="./vendor/swiper.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -61,15 +62,15 @@
         <div class="container hero-inner">
           <div class="hero-copy">
             <div class="eyebrow">
-              <span class="eyebrow-line"></span>부산 연제구 · 월세
+              <span class="eyebrow-line"></span>부산 연제구 · 금정구
             </div>
-            <h1>연산동 오방맛길<br /><em>1층</em> 대형 상가</h1>
+            <h1>부산 1층 상가,<br /><em>여기서</em> 찾아보세요.</h1>
             <p>
-              실면적 181.83㎡ · 일반음식점(횟집/해물)<br />보증금 2,000만원 ·
-              월세 400만원 (부가세 미포함)
+              연산동 오방맛길부터 부산대 앞까지,<br />보증금과 월세, 권리금을
+              한눈에 비교하세요.
             </p>
-            <a class="hero-link" href="./listings/yeonsan-obang/"
-              >매물 상세 보기
+            <a class="hero-link" href="#listings"
+              >매물 5건 둘러보기
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="18"
@@ -86,33 +87,50 @@
                 <path d="m12 5 7 7-7 7"></path></svg
             ></a>
           </div>
-          <div class="hero-visual">
-            <div class="hero-image"></div>
-            <div class="hero-image-overlay"></div>
-            <div class="floating-card">
-              <span class="floating-icon"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-map-pin"
+          <div class="hero-visual" role="region" aria-label="상가 예시 사진">
+            <div class="hero-image">
+              <div class="swiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <img
+                      src="./images/store.webp"
+                      alt="초록색 차양이 있는 상가 외관"
+                      fetchpriority="high"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="./images/grill.webp"
+                      alt="햇살이 들어오는 고깃집 실내"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="./images/street.webp"
+                      alt="저녁 불빛이 켜진 식당 골목"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="hero-image-overlay"></div>
+              <small class="photo-note">AI 생성 예시 이미지</small>
+              <div class="slide-controls">
+                <button type="button" class="prev" aria-label="이전 사진">
+                  ‹
+                </button>
+                <span class="slide-count">01 / 03</span>
+                <button type="button" class="next" aria-label="다음 사진">
+                  ›
+                </button>
+                <button
+                  type="button"
+                  class="toggle"
+                  aria-label="자동 재생 일시정지"
                 >
-                  <path
-                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                  ></path>
-                  <circle cx="12" cy="10" r="3"></circle></svg></span
-              ><span
-                ><strong>부산 연제구 연산동</strong
-                ><small>사진은 음식점 예시입니다</small></span
-              >
+                  Ⅱ
+                </button>
+              </div>
             </div>
-            <div class="hero-visual-tag">FIND YOUR PLACE <span>↗</span></div>
           </div>
         </div>
       </section>
@@ -211,9 +229,319 @@
             <h2>상가 매물</h2>
             <p>면적과 임대 조건을 확인하세요.</p>
           </div>
-          <span class="result-count">총 <strong>1</strong>개의 매물</span>
+          <span class="result-count">총 <strong>5</strong>개의 매물</span>
         </div>
         <div class="listing-grid">
+          <article class="listing-card">
+            <div class="card-image">
+              <span class="deal-badge">월세</span
+              ><button
+                type="button"
+                aria-label="연산동 오방맛길 초입 1층 소형 상가 · 1인 창업 추천 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="./listings/obang-small/"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >부산 연제구 연산동
+              </div>
+              <h3>연산동 오방맛길 초입 1층 소형 상가 · 1인 창업 추천</h3>
+              <div class="card-price">
+                <span>보증금 1,500만원</span> <span>월세 80만원</span>
+                <small>부가세 미포함</small>
+              </div>
+              <div class="card-premium">권리금 3,000만원</div>
+              <div class="card-meta">
+                <span>일반음식점 (고깃집)</span><i></i
+                ><span>실면적 30.26㎡</span><i></i><span>1층</span>
+              </div>
+              <div class="card-footer">
+                <span>1인 창업</span><span>역세권</span><b>상세 보기</b
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div class="card-image">
+              <span class="deal-badge">월세</span
+              ><button
+                type="button"
+                aria-label="부산대 중심상가 1층 시설 특급 · 권리금 없이 비품대 조금으로 인수 기회! 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="./listings/busan-university/"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >부산 금정구 장전동
+              </div>
+              <h3>
+                부산대 중심상가 1층 시설 특급 · 권리금 없이 비품대 조금으로 인수
+                기회!
+              </h3>
+              <div class="card-price">
+                <span>보증금 4,000만원</span> <span>월세 300만원</span>
+                <small>부가세 미포함</small>
+              </div>
+              <div class="card-premium">권리금 없음 (비품대 별도)</div>
+              <div class="card-meta">
+                <span>일반음식점 (고깃집)</span><i></i
+                ><span>실면적 82.35㎡</span><i></i><span>1층</span>
+              </div>
+              <div class="card-footer">
+                <span>무권리</span><span>비품대 별도</span><b>상세 보기</b
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div class="card-image">
+              <span class="deal-badge">월세</span
+              ><button
+                type="button"
+                aria-label="연산동 오방맛길 중심 1층상가 시설완비 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="./listings/obang-central/"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >부산 연제구 연산동
+              </div>
+              <h3>연산동 오방맛길 중심 1층상가 시설완비</h3>
+              <div class="card-price">
+                <span>보증금 5,000만원</span> <span>월세 300만원</span>
+                <small>부가세 미포함</small>
+              </div>
+              <div class="card-premium">권리금 5,000만원</div>
+              <div class="card-meta">
+                <span>일반음식점 (고깃집)</span><i></i
+                ><span>실면적 94.02㎡</span><i></i><span>1층</span>
+              </div>
+              <div class="card-footer">
+                <span>역세권</span><span>주차 1대</span><b>상세 보기</b
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div class="card-image">
+              <span class="deal-badge">월세</span
+              ><button
+                type="button"
+                aria-label="오방맛길 초입 1층 상가 · 대단지 아파트 앞 소자본 고기집 창업 가능 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="./listings/obang-crosswalk/"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >부산 연제구 연산동
+              </div>
+              <h3>
+                오방맛길 초입 1층 상가 · 대단지 아파트 앞 소자본 고기집 창업
+                가능
+              </h3>
+              <div class="card-price">
+                <span>보증금 1,000만원</span> <span>월세 75만원</span>
+                <small>부가세 미포함</small>
+              </div>
+              <div class="card-premium">권리금 1,500만원 (협의 가능)</div>
+              <div class="card-meta">
+                <span>일반음식점 (고깃집)</span><i></i
+                ><span>실면적 34.56㎡</span><i></i><span>1층</span>
+              </div>
+              <div class="card-footer">
+                <span>즉시 입주</span><span>횡단보도 앞</span><b>상세 보기</b
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
           <article class="listing-card">
             <div class="card-image">
               <span class="deal-badge">월세</span
@@ -266,12 +594,13 @@
                 <span>보증금 2,000만원</span> <span>월세 400만원</span>
                 <small>부가세 미포함</small>
               </div>
+              <div class="card-premium">권리금 1억 2,000만원</div>
               <div class="card-meta">
                 <span>일반음식점 (횟집/해물)</span><i></i
                 ><span>실면적 181.83㎡</span><i></i><span>1층</span>
               </div>
               <div class="card-footer">
-                <span>통임대</span><span>주차 7대</span
+                <span>통임대</span><span>주차 7대</span><b>상세 보기</b
                 ><svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -346,6 +675,7 @@
         <span>© 2026 상가픽. All rights reserved.</span>
       </div>
     </footer>
+    <script src="./vendor/swiper.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
