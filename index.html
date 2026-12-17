@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Zipfinder | 나에게 맞는 집을 찾다</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div hidden=""></div>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="/"
+          ><span class="brand-mark"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-building2"
+            >
+              <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+              <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+              <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+              <path d="M10 6h4"></path>
+              <path d="M10 10h4"></path>
+              <path d="M10 14h4"></path>
+              <path d="M10 18h4"></path></svg></span
+          >zipfinder<span class="brand-dot">.</span></a
+        >
+        <nav>
+          <a href="#listings">매물 찾기</a><a href="#why">서비스 소개</a>
+        </nav>
+        <a class="nav-cta" href="#listings"
+          >매물 둘러보기
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-arrow-right"
+          >
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>당신의 다음 공간을 만나다
+            </div>
+            <h1>마음에 드는 집,<br /><em>여기서</em> 찾아보세요.</h1>
+            <p>
+              동네부터 조건까지, 나에게 꼭 맞는 공간을<br
+                class="desktop-break"
+              />
+              쉽고 편안하게 발견하세요.
+            </p>
+            <a class="hero-link" href="#listings"
+              >지금 매물 살펴보기
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-right"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path></svg
+            ></a>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-image"></div>
+            <div class="hero-image-overlay"></div>
+            <div class="floating-card">
+              <span class="floating-icon"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg></span
+              ><span
+                ><strong>좋은 집을 찾는 새로운 방법</strong
+                ><small>서울의 다양한 공간을 한눈에</small></span
+              >
+            </div>
+            <div class="hero-visual-tag">FIND YOUR PLACE <span>↗</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="search-wrap container" aria-label="매물 검색">
+        <div class="search-panel">
+          <div class="search-top">
+            <div>
+              <span class="section-kicker">FIND A HOME</span>
+              <h2>어떤 집을 찾고 계신가요?</h2>
+            </div>
+            <span class="search-subtext"
+              >원하는 조건으로 매물을 찾아보세요</span
+            >
+          </div>
+          <div class="search-controls">
+            <div class="deal-tabs" role="group" aria-label="거래 유형">
+              <button type="button" class="active">전체</button
+              ><button type="button" class="">매매</button
+              ><button type="button" class="">전세</button
+              ><button type="button" class="">월세</button>
+            </div>
+            <form class="search-form">
+              <label class="input-wrap"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                ><input
+                  aria-label="지역 또는 매물 이름"
+                  placeholder="지역 또는 매물 이름 검색"
+                  value="" /></label
+              ><label class="select-wrap"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-sliders-horizontal"
+                >
+                  <line x1="21" x2="14" y1="4" y2="4"></line>
+                  <line x1="10" x2="3" y1="4" y2="4"></line>
+                  <line x1="21" x2="12" y1="12" y2="12"></line>
+                  <line x1="8" x2="3" y1="12" y2="12"></line>
+                  <line x1="21" x2="16" y1="20" y2="20"></line>
+                  <line x1="12" x2="3" y1="20" y2="20"></line>
+                  <line x1="14" x2="14" y1="2" y2="6"></line>
+                  <line x1="8" x2="8" y1="10" y2="14"></line>
+                  <line x1="16" x2="16" y1="18" y2="22"></line></svg
+                ><select aria-label="매물 유형">
+                  <option selected="">전체 유형</option>
+                  <option>아파트</option>
+                  <option>오피스텔</option>
+                  <option>빌라</option>
+                </select></label
+              ><button class="search-button" type="submit">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-search"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                검색하기
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section id="listings" class="listing-section container">
+        <div class="listing-heading">
+          <div>
+            <span class="section-kicker">CURATED HOMES</span>
+            <h2>새롭게 만나는 공간</h2>
+            <p>당신의 일상에 꼭 맞는 집을 찾아보세요.</p>
+          </div>
+          <span class="result-count">총 <strong>6</strong>개의 매물</span>
+        </div>
+        <div class="listing-grid">
+          <article class="listing-card">
+            <div
+              class="card-image"
+              style="
+                background-image: url(&#x27;https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&amp;q=85&#x27;);
+              "
+            >
+              <span class="deal-badge">매매</span
+              ><button
+                type="button"
+                aria-label="서울숲 리버뷰 아파트 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="/listings/seongsu-river"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >서울 성동구 성수동1가
+              </div>
+              <h3>서울숲 리버뷰 아파트</h3>
+              <div class="card-price"><small>매매</small> 12억 8,000만원</div>
+              <div class="card-meta">
+                <span>아파트</span><i></i><span>전용 84㎡</span><i></i
+                ><span>방 3개</span>
+              </div>
+              <div class="card-footer">
+                <span>서울숲 인근</span><span>한강 조망</span
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div
+              class="card-image"
+              style="
+                background-image: url(&#x27;https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&amp;q=85&#x27;);
+              "
+            >
+              <span class="deal-badge">월세</span
+              ><button
+                type="button"
+                aria-label="역삼 센트럴 오피스텔 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="/listings/gangnam-studio"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >서울 강남구 역삼동
+              </div>
+              <h3>역삼 센트럴 오피스텔</h3>
+              <div class="card-price"><small>월세 2,000 /</small> 120만</div>
+              <div class="card-meta">
+                <span>오피스텔</span><i></i><span>전용 29㎡</span><i></i
+                ><span>방 1개</span>
+              </div>
+              <div class="card-footer">
+                <span>역세권</span><span>풀옵션</span
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div
+              class="card-image"
+              style="
+                background-image: url(&#x27;https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&amp;q=85&#x27;);
+              "
+            >
+              <span class="deal-badge">전세</span
+              ><button
+                type="button"
+                aria-label="연남 모던 빌라 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="/listings/mapo-house"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >서울 마포구 연남동
+              </div>
+              <h3>연남 모던 빌라</h3>
+              <div class="card-price"><small>전세</small> 4억 5,000만원</div>
+              <div class="card-meta">
+                <span>빌라</span><i></i><span>전용 59㎡</span><i></i
+                ><span>방 2개</span>
+              </div>
+              <div class="card-footer">
+                <span>채광 좋음</span><span>홍대입구 인근</span
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div
+              class="card-image"
+              style="
+                background-image: url(&#x27;https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&amp;q=85&#x27;);
+              "
+            >
+              <span class="deal-badge">매매</span
+              ><button
+                type="button"
+                aria-label="잠실 레이크 아파트 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="/listings/jamsil-view"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >서울 송파구 잠실동
+              </div>
+              <h3>잠실 레이크 아파트</h3>
+              <div class="card-price"><small>매매</small> 18억 2,000만원</div>
+              <div class="card-meta">
+                <span>아파트</span><i></i><span>전용 99㎡</span><i></i
+                ><span>방 4개</span>
+              </div>
+              <div class="card-footer">
+                <span>고층</span><span>공원 인근</span
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div
+              class="card-image"
+              style="
+                background-image: url(&#x27;https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=1200&amp;q=85&#x27;);
+              "
+            >
+              <span class="deal-badge">전세</span
+              ><button
+                type="button"
+                aria-label="용산 어반 로프트 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="/listings/yongsan-loft"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >서울 용산구 한강로2가
+              </div>
+              <h3>용산 어반 로프트</h3>
+              <div class="card-price"><small>전세</small> 3억 8,000만원</div>
+              <div class="card-meta">
+                <span>오피스텔</span><i></i><span>전용 42㎡</span><i></i
+                ><span>방 1개</span>
+              </div>
+              <div class="card-footer">
+                <span>교통 편리</span><span>신축급</span
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+          <article class="listing-card">
+            <div
+              class="card-image"
+              style="
+                background-image: url(&#x27;https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&amp;q=85&#x27;);
+              "
+            >
+              <span class="deal-badge">월세</span
+              ><button
+                type="button"
+                aria-label="서초 가든 아파트 관심 매물 등록"
+                aria-pressed="false"
+                class="save-button"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-heart"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <a class="card-body" href="/listings/seocho-garden"
+              ><div class="card-location">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-map-pin"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg
+                >서울 서초구 서초동
+              </div>
+              <h3>서초 가든 아파트</h3>
+              <div class="card-price"><small>월세 1억 /</small> 280만</div>
+              <div class="card-meta">
+                <span>아파트</span><i></i><span>전용 74㎡</span><i></i
+                ><span>방 3개</span>
+              </div>
+              <div class="card-footer">
+                <span>조용한 단지</span><span>남향</span
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-arrow-right"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg></div
+            ></a>
+          </article>
+        </div>
+      </section>
+      <section id="why" class="why-section">
+        <div class="container why-inner">
+          <div>
+            <span class="section-kicker">WHY ZIPFINDER</span>
+            <h2>집을 찾는 시간이<br />더 설레도록.</h2>
+            <p>
+              복잡한 과정은 덜고, 마음에 드는 공간을 찾는 즐거움에 집중하세요.
+            </p>
+          </div>
+          <div class="why-points">
+            <div>
+              <span>01</span><strong>한눈에 보는 매물</strong>
+              <p>필요한 정보만 보기 좋게 모았습니다.</p>
+            </div>
+            <div>
+              <span>02</span><strong>간편한 조건 검색</strong>
+              <p>거래 유형과 주거 형태로 빠르게 찾아보세요.</p>
+            </div>
+            <div>
+              <span>03</span><strong>공간의 첫인상</strong>
+              <p>사진과 상세 정보를 통해 미리 둘러보세요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="brand" href="/"
+            ><span class="brand-mark"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-building2"
+              >
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+                <path d="M10 6h4"></path>
+                <path d="M10 10h4"></path>
+                <path d="M10 14h4"></path>
+                <path d="M10 18h4"></path></svg></span
+            >zipfinder<span class="brand-dot">.</span></a
+          >
+          <p>당신의 다음 공간을 찾는 곳</p>
+        </div>
+        <span>© 2026 zipfinder. All rights reserved.</span>
+      </div>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>
