@@ -4,8 +4,7 @@
   const field = (id) => dialog.querySelector("#member-" + id);
   const name = field("name"),
     phone = field("phone"),
-    password = field("password"),
-    otp = field("otp");
+    password = field("password");
   const login = document.querySelector("#open-login");
   const register = document.querySelector("#open-registration");
   const submit = form.querySelector(".account-submit");
@@ -34,13 +33,6 @@
       "처음이신가요?",
       "회원가입",
     ],
-    verify: [
-      "연락처 인증",
-      "휴대폰으로 발송된 인증번호를 입력하세요.",
-      "인증 완료",
-      "",
-      "다시 입력하기",
-    ],
     profile: [
       "회원정보 관리",
       "가입한 연락처를 확인하고 이름을 수정할 수 있습니다.",
@@ -51,7 +43,6 @@
   };
   let mode,
     user,
-    pendingPhone,
     busy = false,
     version = 0;
   function message(text, error = false) {
@@ -64,38 +55,11 @@
     register.textContent = user ? "회원정보" : "회원가입";
   }
   const notice = form.querySelector("#account-notice");
-  const defaultNotice = notice.textContent;
-  let unavailable = false;
-
-  async function checkPhoneProvider(current) {
-    let reason = "";
-    try {
-      const response = await fetch(url + "/auth/v1/settings", {
-        headers: { apikey: publishableKey },
-        cache: "no-store",
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok) throw new Error();
-      const settings = await response.json();
-      if (settings.external?.phone !== true) {
-        reason = "현재 휴대폰 가입과 로그인을 이용할 수 없습니다.";
-      } else if (mode === "signup" && settings.disable_signup) {
-        reason = "현재 신규 회원가입이 중지되어 있습니다.";
-      }
-    } catch {
-      reason = "회원 서비스에 연결할 수 없습니다. 잠시 후 다시 열어 주세요.";
-    }
-    if (version !== current) return;
-    unavailable = Boolean(reason);
-    notice.textContent = reason;
-    notice.hidden = !reason;
-    lock(false);
-  }
   function lock(active) {
     busy = active;
-    submit.disabled = active || !client || unavailable;
+    submit.disabled = active || !client;
     swap.disabled = active;
-    for (const input of [name, phone, password, otp]) {
+    for (const input of [name, phone, password]) {
       input.disabled = active || input.closest("label").hidden;
     }
   }
@@ -113,25 +77,18 @@
     const [heading, intro, action, prompt, other] = views[mode];
     form.querySelector("h2").textContent = heading;
     form.querySelector("#account-intro").textContent = intro;
-    unavailable = !!client && (mode === "signup" || mode === "login");
-    notice.hidden = !!client && !unavailable;
-    notice.textContent = unavailable
-      ? "회원 서비스 연결을 확인하고 있습니다."
-      : defaultNotice;
-    if (unavailable) checkPhoneProvider(version);
+    notice.hidden = !!client;
     submit.textContent = action;
     form.querySelector(".account-switch span").textContent = prompt;
     swap.textContent = other;
     name.closest("label").hidden = mode !== "signup" && mode !== "profile";
-    phone.closest("label").hidden = mode === "verify";
     phone.readOnly = mode === "profile";
-    password.closest("label").hidden = mode === "verify" || mode === "profile";
+    password.closest("label").hidden = mode === "profile";
     password.autocomplete =
       mode === "signup" ? "new-password" : "current-password";
     password.minLength = mode === "signup" ? 8 : 1;
     password.placeholder =
       mode === "signup" ? "8자 이상 입력하세요" : "비밀번호를 입력하세요";
-    otp.closest("label").hidden = mode !== "verify";
     lock(false);
     if (!dialog.open) dialog.showModal();
     form.querySelector("input:enabled")?.focus({ preventScroll: true });
@@ -145,14 +102,13 @@
   }
   const problems = {
     invalid_credentials: "연락처 또는 비밀번호가 올바르지 않습니다.",
-    phone_provider_disabled: "현재 휴대폰 가입과 로그인을 이용할 수 없습니다.",
-    phone_not_confirmed: "연락처 인증을 먼저 완료하세요.",
-    phone_exists: "이미 사용 중인 연락처입니다. 로그인해 주세요.",
-    user_already_exists: "이미 가입된 연락처입니다. 로그인해 주세요.",
-    weak_password: "더 안전한 비밀번호를 입력해 주세요.",
-    otp_expired: "인증번호가 만료되었거나 올바르지 않습니다.",
-    over_sms_send_rate_limit: "잠시 후 다시 시도해 주세요.",
-    sms_send_failed: "인증 문자를 발송하지 못했습니다.",
+    phone_exists: "이미 가입된 연락처입니다. 로그인해 주세요.",
+    weak_password: "비밀번호는 8자 이상, 최대 72바이트까지 입력해 주세요.",
+    rate_limited: "요청이 많습니다. 10분 후 다시 시도해 주세요.",
+    login_required: "가입이 완료되었습니다. 로그인해 주세요.",
+    signup_disabled: "현재 신규 회원가입이 중지되어 있습니다.",
+    signup_failed: "가입을 완료하지 못했습니다. 입력 정보를 확인해 주세요.",
+    unavailable: "회원 서비스 연결을 확인해 주세요.",
   };
   async function request(task) {
     if (!client || busy) return;
@@ -178,21 +134,18 @@
   }
   async function profile(feedback = "") {
     show("profile");
-    phone.value = (user.phone || "").replace(
-      /^\+?8210(\d{4})(\d{4})$/,
-      "010-$1-$2",
-    );
     const data = await request(() =>
-      client.from("users").select("name").eq("id", user.id).single(),
+      client.from("users").select("name,phone").eq("id", user.id).single(),
     );
     if (data) {
+      phone.value = data.phone.replace(/^\+?8210(\d{4})(\d{4})$/, "010-$1-$2");
       name.value = data.name;
       message(feedback);
     }
   }
   form.onsubmit = async (event) => {
     event.preventDefault();
-    if (busy || !client || unavailable) return;
+    if (busy || !client) return;
     const fullName = name.value.trim();
     if (!name.disabled && !fullName) {
       message("이름을 입력해 주세요.", true);
@@ -213,32 +166,32 @@
       }
       return;
     }
-    const number = mode === "verify" ? pendingPhone : formatPhone(phone.value);
+    const number = formatPhone(phone.value);
     if (!number) {
       message("010으로 시작하는 휴대폰 번호 11자리를 입력하세요.", true);
       return phone.focus();
     }
-    const credentials = { phone: number, password: password.value };
-    const data = await request(() => {
-      if (mode === "verify")
-        return client.auth.verifyOtp({
+    const action = mode;
+    const current = version;
+    const data = await request(async () => {
+      const response = await fetch(url + "/functions/v1/member-auth", {
+        method: "POST",
+        headers: { apikey: publishableKey, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action,
           phone: number,
-          token: otp.value,
-          type: "sms",
-        });
-      if (mode === "signup")
-        return client.auth.signUp({
-          ...credentials,
-          options: { data: { name: fullName } },
-        });
-      return client.auth.signInWithPassword(credentials);
+          password: password.value,
+          ...(action === "signup" ? { name: fullName } : {}),
+        }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(30000),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw payload;
+      if (version !== current) return {};
+      return client.auth.setSession(payload);
     });
     if (!data) return;
-    if (mode === "signup" && !data.session) {
-      pendingPhone = number;
-      show("verify");
-      return;
-    }
     if (data.session) {
       setUser(data.session.user);
       await profile(
@@ -265,7 +218,6 @@
   dialog.onclose = () => {
     version++;
     form.reset();
-    pendingPhone = null;
     showPassword(false);
   };
   client?.auth.onAuthStateChange((event, session) => {

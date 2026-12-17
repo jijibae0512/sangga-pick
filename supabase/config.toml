@@ -1,0 +1,3 @@
+[functions.member-auth]
+# This endpoint verifies the password before issuing a session.
+verify_jwt = false
