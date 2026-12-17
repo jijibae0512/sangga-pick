@@ -37,25 +37,89 @@
         <nav>
           <a href="#listings">매물 찾기</a><a href="#why">서비스 소개</a>
         </nav>
-        <a class="nav-cta" href="#listings"
-          >매물 둘러보기
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-arrow-right"
-          >
-            <path d="M5 12h14"></path>
-            <path d="m12 5 7 7-7 7"></path></svg
-        ></a>
+        <div class="account-actions">
+          <button type="button" id="open-login" aria-haspopup="dialog">
+            로그인
+          </button>
+          <button type="button" id="open-registration" aria-haspopup="dialog">
+            회원가입
+          </button>
+        </div>
       </div>
     </header>
+    <dialog id="account" aria-labelledby="account-heading">
+      <form id="account-form" method="dialog">
+        <button type="button" class="account-close" aria-label="닫기">×</button>
+        <span class="section-kicker">상가픽</span>
+        <h2 id="account-heading">회원가입</h2>
+        <p id="account-intro"></p>
+        <p id="account-notice" hidden>
+          현재 회원 서비스 준비 중입니다. 입력한 정보는 전송되거나 저장되지
+          않습니다.
+        </p>
+        <label
+          >이름
+          <input
+            id="member-name"
+            type="text"
+            autocomplete="name"
+            placeholder="이름을 입력하세요"
+            maxlength="50"
+            required
+          />
+        </label>
+        <label
+          >연락처
+          <input
+            id="member-phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="010-1234-5678"
+            maxlength="20"
+            required
+          />
+        </label>
+        <label
+          >비밀번호
+          <span class="password-wrap">
+            <input
+              id="member-password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="8자 이상 입력하세요"
+              required
+            />
+            <button
+              type="button"
+              id="reveal-password"
+              aria-label="비밀번호 표시"
+              aria-pressed="false"
+            >
+              보기
+            </button>
+          </span>
+        </label>
+        <label hidden
+          >문자 인증번호
+          <input
+            id="member-otp"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            placeholder="문자로 받은 인증번호"
+            pattern="[0-9]{4,10}"
+            maxlength="10"
+            disabled
+            required
+          />
+        </label>
+        <p id="account-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="account-submit">회원가입</button>
+        <div class="account-switch">
+          <span></span> <button type="button"></button>
+        </div>
+      </form>
+    </dialog>
     <main>
       <section class="hero">
         <div class="container hero-inner">
@@ -678,5 +742,8 @@
     </footer>
     <script src="./vendor/swiper.js"></script>
     <script src="./app.js"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./vendor/supabase.js"></script>
+    <script src="./account.js"></script>
   </body>
 </html>
