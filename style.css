@@ -163,7 +163,7 @@ p {
   inset: 32px -105px 0 0;
 }
 .hero-image {
-  background: url(https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1600&q=85)
+  background: url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=85)
     50% / cover;
 }
 .hero-image-overlay {
@@ -830,4 +830,137 @@ p {
 }
 [hidden] {
   display: none !important;
+}
+.listing-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.listing-card {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  position: relative;
+}
+.card-image {
+  height: auto;
+  min-height: 255px;
+  background: #e5f1ec url(./storefront.svg) center / contain no-repeat;
+}
+.save-button {
+  z-index: 1;
+}
+.card-body {
+  padding: clamp(20px, 3vw, 36px);
+  min-width: 0;
+}
+.card-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card-location,
+.card-meta,
+.price-panel > span,
+.detail-title p {
+  font-size: 14px;
+  color: #526b66;
+}
+.card-body h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  word-break: keep-all;
+}
+.card-price,
+.card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.card-meta {
+  align-items: center;
+}
+.card-price small {
+  font-weight: 500;
+}
+.card-footer span,
+.deal-badge {
+  font-size: 13px;
+}
+.floating-card small {
+  font-size: 12px;
+  color: #526b66;
+}
+.detail-title h1 {
+  word-break: keep-all;
+}
+.detail-type {
+  white-space: nowrap;
+}
+.detail-content {
+  margin-top: 36px;
+  gap: clamp(25px, 5vw, 70px);
+}
+.price-panel {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 30px;
+  background: #eff7f4;
+}
+.price-panel p,
+.price-panel a {
+  font-size: 15px;
+}
+.price-panel p {
+  color: #526b66;
+}
+.property-info {
+  margin: 0;
+}
+.property-info div {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  word-break: keep-all;
+}
+.property-info dd {
+  margin: 0;
+  font-weight: 500;
+}
+.property-info dt {
+  color: #526b66;
+}
+@media (max-width: 850px) {
+  .detail-content,
+  .listing-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .price-panel {
+    grid-column: 1;
+    position: static;
+    padding: 20px;
+  }
+  .price-panel a,
+  .price-panel p {
+    display: none;
+  }
+  .price-panel > strong {
+    font-size: 21px;
+  }
+  .property-info div {
+    font-size: 15px;
+    grid-template-columns: 34% 1fr;
+  }
+  .card-image {
+    min-height: 210px;
+  }
+  .card-price {
+    font-size: 18px;
+  }
+  .hero-copy p {
+    word-break: keep-all;
+  }
+}
+.detail-title h1, .card-body h3 {
+  text-wrap: balance;
 }

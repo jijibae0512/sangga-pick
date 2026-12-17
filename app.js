@@ -22,7 +22,12 @@ function filter() {
         card.querySelector(".deal-badge").textContent === deal) &&
       (type === "전체 유형" ||
         card.querySelector(".card-meta").textContent.includes(type)) &&
-      normalize(location + title).includes(query)
+      normalize(
+        location +
+          title +
+          card.querySelector(".card-meta").textContent +
+          card.querySelector(".card-footer").textContent,
+      ).includes(query)
     );
     if (!card.hidden) count++;
   }
